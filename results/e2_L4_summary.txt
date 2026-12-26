@@ -1,0 +1,114 @@
+full run, build 050ad9545ea7, NVIDIA L4, driver 610.57.04
+settings {'idle_s': 60, 'load_s': 60, 'rounds': 3, 'spec_max_tokens': 120, 'tree_num_tokens': 32, 'n_prompts': 16}
+bare idle 18.51 W, server idle 36.97 W per minute [36.4, 36.5, 37.7, 37.9, 38.4]
+
+Checks
+  E2b_copy: repeat-identical {'bench': 16, 'cb0': 16, 'cb4': 16} of 16, cb0/cb4 diverge at [None, 106, None, None, None, 95, 105, None, None, None, 105, None, None, 96, None, None]
+  E2b_copy: cb0==cb4 11/16, bench==cb0 14/16, prompt tokens bench/cb [(142, 142), (138, 138), (136, 136), (143, 143)], bench/cb0 shared prefix [120, 120, 120, 120, 120, 95, 120, 120, 120, 120, 105, 120, 120, 120, 120, 120], cb4 acceptance [0.98, 0.93, 0.86, 0.9, 0.93, 0.97, 0.97, 0.99, 0.99, 0.99, 0.89, 1.0, 0.99, 0.98, 1.0, 0.96]
+  E2b_story: repeat-identical {'bench': 16, 'cb0': 16, 'cb4': 16} of 16, cb0/cb4 diverge at [64, 73, 102, 80, 37, 61, None, 96, 97, None, 81, 116, 73, 37, 15, 82]
+  E2b_story: cb0==cb4 2/16, bench==cb0 0/16, prompt tokens bench/cb [(37, 37), (37, 37), (35, 35), (34, 34)], bench/cb0 shared prefix [64, 79, 16, 80, 17, 80, 63, 111, 33, 54, 28, 99, 88, 22, 88, 8], cb4 acceptance [0.08, 0.05, 0.06, 0.2, 0.0, 0.0, 0.0, 0.08, 0.0, 0.0, 0.04, 0.0, 0.03, 0.08, 0.1, 0.0]
+  E2a_short: leaves equal 4/4, root tokens [179, 175, 177, 182], prefill share/noshare [(226, 788), (222, 772)], leaf prefixes [[32, 32, 32, 32], [32, 32, 32, 32], [32, 32, 32, 32], [32, 32, 32, 32]]
+  E2a_long: leaves equal 4/4, root tokens [995, 1002, 1005, 985], prefill share/noshare [(1042, 4052), (1049, 4080)], leaf prefixes [[32, 32, 32, 32], [32, 32, 32, 32], [32, 32, 32, 32], [32, 32, 32, 32]]
+
+Cells (mean ± sd over rounds)
+cell                                n  idle W  load W    tok/s              J/tok          net J/tok        net J/req   acc clk min
+E2a long 1 noshare                  3    35.6    71.7    116.7  0.61415 ± 0.00019  0.30898 ± 0.00268   39.549 ± 0.343     -     975
+E2a long 1 share                    3    35.4    71.8    133.6  0.53722 ± 0.00129  0.27218 ± 0.00026   34.839 ± 0.033     -    1005
+E2a long 16 noshare                 3    35.4    71.8    480.0  0.14962 ± 0.00035  0.07592 ± 0.00007    9.718 ± 0.008     -     855
+E2a long 16 share                   3    35.3    71.8    944.3  0.07604 ± 0.00007  0.03868 ± 0.00008    4.950 ± 0.011     -     900
+E2a short 1 noshare                 3    36.4    71.8    128.3  0.55932 ± 0.00121  0.27582 ± 0.00915   35.305 ± 1.171     -    1410
+E2a short 1 share                   3    35.5    71.8    138.4  0.51874 ± 0.00090  0.26226 ± 0.00234   33.570 ± 0.300     -    1425
+E2a short 16 noshare                3    35.2    71.9    820.7  0.08756 ± 0.00025  0.04466 ± 0.00009    5.716 ± 0.011     -    1200
+E2a short 16 share                  3    35.3    71.9   1236.2  0.05815 ± 0.00008  0.02957 ± 0.00021    3.784 ± 0.027     -    1170
+E2b copy 1 bench                    3    35.4    71.9    146.1  0.49191 ± 0.00010  0.24953 ± 0.00358   29.944 ± 0.430     -    1485
+E2b copy 1 cb0                      3    35.4    71.1     97.2  0.73108 ± 0.00055  0.36741 ± 0.00261   44.090 ± 0.313  0.00    1680
+E2b copy 1 cb4                      3    35.4    69.2    313.0  0.22093 ± 0.00023  0.10798 ± 0.00131   12.957 ± 0.158  0.96    1650
+E2b copy 16 bench                   3    35.3    71.9   1415.0  0.05083 ± 0.00006  0.02589 ± 0.00008    3.107 ± 0.010     -    1200
+E2b copy 16 cb0                     3    35.4    70.8    854.1  0.08290 ± 0.00170  0.04142 ± 0.00076    4.970 ± 0.092  0.00    1170
+E2b copy 16 cb4                     3    35.1    71.6   1911.3  0.03747 ± 0.00036  0.01912 ± 0.00030    2.294 ± 0.036  0.96    1185
+E2b story 1 bench                   3    35.2    71.8    147.2  0.48798 ± 0.00049  0.24876 ± 0.00113   29.851 ± 0.136     -    1515
+E2b story 1 cb0                     3    35.6    70.9     96.4  0.73532 ± 0.00477  0.36571 ± 0.00171   43.886 ± 0.205  0.00    1905
+E2b story 1 cb4                     3    35.5    71.0     96.6  0.73498 ± 0.00510  0.36768 ± 0.00400   44.121 ± 0.481  0.05    1890
+E2b story 16 bench                  3    35.1    72.0   1672.7  0.04304 ± 0.00009  0.02208 ± 0.00010    2.649 ± 0.012     -    1350
+E2b story 16 cb0                    3    35.3    70.8    949.6  0.07457 ± 0.00049  0.03739 ± 0.00036    4.487 ± 0.043  0.00    1455
+E2b story 16 cb4                    3    35.2    71.3    857.3  0.08314 ± 0.00040  0.04209 ± 0.00018    5.051 ± 0.021  0.03    1470
+
+H1: saving per request (no share minus share, J above idle) against prefill avoided
+  (the no-share arm also runs 5 more prefill passes, and on models with page reuse the
+   avoided tokens were mostly cached, so do not read the slope as a cost per token)
+  c1  short avoided     560 tokens, saving   1.735 J/request,  3.100 mJ per avoided token
+  c1  long  avoided    3015 tokens, saving   4.710 J/request,  1.562 mJ per avoided token
+  c16 short avoided     560 tokens, saving   1.932 J/request,  3.451 mJ per avoided token
+  c16 long  avoided    3015 tokens, saving   4.768 J/request,  1.581 mJ per avoided token
+
+H3: does average power differ between arms? (gross energy ratio against time ratio)
+  E2b copy  c1  mean load W: bench 72, cb0 71, cb4 69
+      cb4/bench: energy 0.449, time 0.467, power 0.962
+      cb0/bench: energy 1.486, time 1.503, power 0.989
+      cb4/cb0: energy 0.302, time 0.311, power 0.973
+  E2b copy  c16 mean load W: bench 72, cb0 71, cb4 72
+      cb4/bench: energy 0.737, time 0.740, power 0.996
+      cb0/bench: energy 1.631, time 1.657, power 0.984
+      cb4/cb0: energy 0.452, time 0.447, power 1.012
+  E2b story c1  mean load W: bench 72, cb0 71, cb4 71
+      cb4/bench: energy 1.506, time 1.524, power 0.988
+      cb0/bench: energy 1.507, time 1.527, power 0.986
+      cb4/cb0: energy 1.000, time 0.998, power 1.002
+  E2b story c16 mean load W: bench 72, cb0 71, cb4 71
+      cb4/bench: energy 1.932, time 1.951, power 0.990
+      cb0/bench: energy 1.733, time 1.761, power 0.984
+      cb4/cb0: energy 1.115, time 1.108, power 1.006
+  E2a short c1  share/noshare: energy 0.927, time 0.927, power 1.000 (72 W vs 72 W)
+  E2a short c16 share/noshare: energy 0.664, time 0.664, power 1.000 (72 W vs 72 W)
+  E2a long  c1  share/noshare: energy 0.875, time 0.873, power 1.002 (72 W vs 72 W)
+  E2a long  c16 share/noshare: energy 0.508, time 0.508, power 1.000 (72 W vs 72 W)
+
+Ratios of mean net energy (below 1 means the first arm uses less)
+  E2a short c1  share/noshare per request 0.951
+  E2a short c16 share/noshare per request 0.662
+  E2a long  c1  share/noshare per request 0.881
+  E2a long  c16 share/noshare per request 0.509
+  E2b copy  c1  cb4/cb0 per token 0.294
+  E2b copy  c1  cb4/bench per token 0.433
+  E2b copy  c1  cb0/bench per token 1.472
+  E2b copy  c16 cb4/cb0 per token 0.462
+  E2b copy  c16 cb4/bench per token 0.738
+  E2b copy  c16 cb0/bench per token 1.600
+  E2b story c1  cb4/cb0 per token 1.005
+  E2b story c1  cb4/bench per token 1.478
+  E2b story c1  cb0/bench per token 1.470
+  E2b story c16 cb4/cb0 per token 1.126
+  E2b story c16 cb4/bench per token 1.907
+  E2b story c16 cb0/bench per token 1.694
+
+Paired ratios per round (net energy; mean ± sd over rounds, instance per round)
+  E2a short c1  share/noshare: 0.951 ± 0.024  rounds [0.979, 0.936, 0.939] ['-', '-', '-']
+  E2a short c16 share/noshare: 0.662 ± 0.004  rounds [0.661, 0.667, 0.659] ['-', '-', '-']
+  E2a long  c1  share/noshare: 0.881 ± 0.008  rounds [0.889, 0.882, 0.872] ['-', '-', '-']
+  E2a long  c16 share/noshare: 0.509 ± 0.001  rounds [0.509, 0.509, 0.51] ['-', '-', '-']
+  E2b copy  c1  cb4/bench: 0.433 ± 0.011  rounds [0.44, 0.42, 0.438] ['-', '-', '-']
+  E2b copy  c1  cb0/bench: 1.473 ± 0.027  rounds [1.502, 1.45, 1.466] ['-', '-', '-']
+  E2b copy  c1  cb4/cb0: 0.294 ± 0.005  rounds [0.293, 0.29, 0.299] ['-', '-', '-']
+  E2b copy  c16 cb4/bench: 0.739 ± 0.014  rounds [0.754, 0.732, 0.729] ['-', '-', '-']
+  E2b copy  c16 cb0/bench: 1.600 ± 0.025  rounds [1.571, 1.611, 1.616] ['-', '-', '-']
+  E2b copy  c16 cb4/cb0: 0.462 ± 0.016  rounds [0.48, 0.454, 0.451] ['-', '-', '-']
+  E2b story c1  cb4/bench: 1.478 ± 0.010  rounds [1.478, 1.468, 1.488] ['-', '-', '-']
+  E2b story c1  cb0/bench: 1.470 ± 0.013  rounds [1.458, 1.484, 1.468] ['-', '-', '-']
+  E2b story c1  cb4/cb0: 1.005 ± 0.014  rounds [1.013, 0.989, 1.014] ['-', '-', '-']
+  E2b story c16 cb4/bench: 1.907 ± 0.013  rounds [1.908, 1.893, 1.919] ['-', '-', '-']
+  E2b story c16 cb0/bench: 1.694 ± 0.009  rounds [1.698, 1.7, 1.684] ['-', '-', '-']
+  E2b story c16 cb4/cb0: 1.126 ± 0.013  rounds [1.124, 1.114, 1.139] ['-', '-', '-']
+
+Measured-run output identity (first unit, round 0)
+  E2a long  c1  share vs noshare: 1/1 requests identical
+  E2a long  c16 share vs noshare: 3/16 requests identical
+  E2a short c1  share vs noshare: 1/1 requests identical
+  E2a short c16 share vs noshare: 10/16 requests identical
+  E2b copy  c1  bench vs cb0: 1/1 requests identical
+  E2b copy  c1  cb4 vs cb0: 1/1 requests identical
+  E2b copy  c16 bench vs cb0: 11/16 requests identical
+  E2b copy  c16 cb4 vs cb0: 10/16 requests identical
+  E2b story c1  bench vs cb0: 0/1 requests identical
+  E2b story c1  cb4 vs cb0: 0/1 requests identical
+  E2b story c16 bench vs cb0: 2/16 requests identical
+  E2b story c16 cb4 vs cb0: 0/16 requests identical

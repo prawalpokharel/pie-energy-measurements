@@ -1,0 +1,36 @@
+{
+ "build": "050ad9545ea7",
+ "gpu": "L4",
+ "model": "Qwen/Qwen3.5-0.8B",
+ "checks": {
+  "text-completion": "{'text': ' Paris.\\nThe', 'count': 4, 'tokens': [11751, 13, 198, 760]}",
+  "naive-baseline": "{'sampler': 'naive-baseline', 'text': ' Hugo, a collection', 'tokens': [49374, 11, 264, 4281], 'count': 4, 'stats': Fals"
+ },
+ "bench_result_sample": "{'num_prompt_tokens': 566, 'num_output_tokens': 4096, 'text': '', 'token_ids': [8160, 579, 264, 7047, 1817, 421, 11177, 310, 279, 3255, 3294, 25, 271, 16, 13, 220, 2972, 2014, 53983, 279, 5952, 64700, 198, 262, 348, 256, 2972, 25562, 64700, 357, 1248, 3255, 883, 328, 12365, 5447, 220, 15, 3158, 198,",
+ "idle": {
+  "s": 60.0,
+  "j": 1933.2,
+  "w": 32.2,
+  "polled_mean_w": 33.0,
+  "sm_clock_mhz_min_max": [
+   2040,
+   2040
+  ],
+  "temp_c_max": 70
+ },
+ "load": {
+  "s": 90.6,
+  "j": 6519.0,
+  "w": 71.9,
+  "runs": 38,
+  "output_tokens": 155648,
+  "j_per_token": 0.04188,
+  "tokens_per_s": 1717.8,
+  "polled_mean_w": 71.8,
+  "sm_clock_mhz_min_max": [
+   1440,
+   2040
+  ],
+  "temp_c_max": 81
+ }
+}
