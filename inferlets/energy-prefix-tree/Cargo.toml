@@ -1,0 +1,17 @@
+# Measurement inferlet for the E2 energy runs. Not for upstream.
+# Built inside a Pie checkout at examples/energy-prefix-tree, as its own
+# workspace, with the examples' Cargo.lock copied in to pin dependencies.
+[package]
+name = "energy-prefix-tree"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+inferlet = { path = "../../crates/inferlet" }
+serde = { version = "1.0", features = ["derive"] }
+
+[workspace]
